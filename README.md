@@ -13,6 +13,7 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
+- Lovable AI
 
 
 The project uses a three-layer architecture:
@@ -72,6 +73,10 @@ Gemini is perfect for content-generation tasks such as blog writing, summaries, 
 ## 4. Data Flow Diagram (Simplified)
 
 User → Frontend → Backend → Gemini AI API → Backend → Frontend → Output Blog
+
+---
+
+## 5. How to run the project?
 **Use your preferred IDE**
 
 If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
@@ -96,7 +101,7 @@ npm run dev
  
 ---
 
-## 5. Why This Approach Works Well
+## 6. Why This Approach Works Well
 
 - Lightweight backend  
 - Powerful AI generation  
