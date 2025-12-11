@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 98%;
+    --foreground: 30 10% 15%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 30 10% 15%;
+
+    --primary: 25 70% 45%;
+    --primary-foreground: 40 30% 98%;
+
+    --secondary: 35 20% 92%;
+    --secondary-foreground: 30 10% 25%;
+
+    --muted: 35 15% 90%;
+    --muted-foreground: 30 8% 45%;
+
+    --accent: 25 60% 50%;
+    --accent-foreground: 40 30% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 30% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 25 70% 45%;
+
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Source Sans 3', system-ui, sans-serif;
+    
+    --gradient-hero: linear-gradient(135deg, hsl(25 70% 45%) 0%, hsl(35 65% 55%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(40 30% 98%) 0%, hsl(35 20% 94%) 100%);
+    
+    --shadow-soft: 0 4px 20px -4px hsl(30 10% 15% / 0.08);
+    --shadow-elevated: 0 12px 40px -8px hsl(30 10% 15% / 0.12);
+    --shadow-glow: 0 0 60px -12px hsl(25 70% 45% / 0.25);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 40 25% 97%;
+    --sidebar-foreground: 30 10% 25%;
+    --sidebar-primary: 25 70% 45%;
+    --sidebar-primary-foreground: 40 30% 98%;
+    --sidebar-accent: 35 20% 92%;
+    --sidebar-accent-foreground: 30 10% 25%;
+    --sidebar-border: 30 15% 88%;
+    --sidebar-ring: 25 70% 45%;
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 35 20% 92%;
+
+    --card: 30 12% 12%;
+    --card-foreground: 35 20% 92%;
+
+    --popover: 30 12% 12%;
+    --popover-foreground: 35 20% 92%;
+
+    --primary: 25 65% 55%;
+    --primary-foreground: 30 15% 8%;
+
+    --secondary: 30 10% 18%;
+    --secondary-foreground: 35 20% 92%;
+
+    --muted: 30 10% 20%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 25 60% 50%;
+    --accent-foreground: 30 15% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 35 20% 92%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 25 65% 55%;
+
+    --sidebar-background: 30 12% 10%;
+    --sidebar-foreground: 35 20% 92%;
+    --sidebar-primary: 25 65% 55%;
+    --sidebar-primary-foreground: 30 15% 8%;
+    --sidebar-accent: 30 10% 18%;
+    --sidebar-accent-foreground: 35 20% 92%;
+    --sidebar-border: 30 10% 20%;
+    --sidebar-ring: 25 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer components {
+  .blog-content h1 {
+    @apply text-4xl font-bold mb-6 mt-8 first:mt-0;
+    font-family: var(--font-serif);
+  }
+  
+  .blog-content h2 {
+    @apply text-2xl font-semibold mb-4 mt-8;
+    font-family: var(--font-serif);
+  }
+  
+  .blog-content h3 {
+    @apply text-xl font-medium mb-3 mt-6;
+    font-family: var(--font-serif);
+  }
+  
+  .blog-content p {
+    @apply text-lg leading-relaxed mb-4;
+    font-family: var(--font-sans);
+  }
+  
+  .blog-content ul, .blog-content ol {
+    @apply mb-4 pl-6;
+  }
+  
+  .blog-content li {
+    @apply mb-2 text-lg leading-relaxed;
+  }
+  
+  .blog-content blockquote {
+    @apply border-l-4 border-primary pl-6 py-2 my-6 italic text-muted-foreground;
+  }
+  
+  .blog-content strong {
+    @apply font-semibold text-foreground;
+  }
+  
+  .blog-content em {
+    @apply italic;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  
+  .animate-typing {
+    animation: typing 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes typing {
+    0%, 100% {
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}

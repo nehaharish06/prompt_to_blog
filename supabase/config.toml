@@ -1,0 +1,4 @@
+project_id = "dbnmakxoqbecsirsmevt"
+
+[functions.generate-blog]
+verify_jwt = false
